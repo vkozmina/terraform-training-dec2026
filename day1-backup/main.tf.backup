@@ -1,0 +1,18 @@
+resource "aws_s3_bucket" "example" {
+ bucket = "viktoriya-terraform-bofa-15thdec2026"
+}
+
+resource "aws_s3_object" "example_obj_create" {
+    bucket = aws_s3_bucket.example.id
+    key = "viktoriya_data/" # the trailing slash makes is appear as a folder
+    content = "" # empty object
+}
+
+# write code to upload a file viktoriya.txt to above folder we created 
+resource "aws_s3_object" "upload_file" {
+  bucket = aws_s3_bucket.example.id
+  key    = "viktoriya_data/viktoriya.txt" 
+  source = "viktoriya.txt"
+
+  etag = filemd5("viktoriya.txt")
+}
